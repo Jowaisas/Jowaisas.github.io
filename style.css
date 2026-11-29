@@ -509,6 +509,15 @@ a:hover {
     border: 0;
 }
 
+/* itch.io's widget is built for 552px wide; same idea as the Steam one */
+.itch-widget {
+    display: block;
+    width: 100%;
+    max-width: 552px;
+    height: 167px;
+    border: 0;
+}
+
 /* Hide the whole section (heading included) until it has at least one article */
 .articles-section:not(:has(.article-card)) {
     display: none;
