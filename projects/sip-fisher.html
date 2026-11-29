@@ -95,14 +95,6 @@ project: Sip Fisher
 
         </div>
 
-        <!-- Store: Steam's official widget (shows the price and an Add to Cart button).
-             For another game, change the number in the src to that game's Steam app ID
-             (the number after /app/ in its store URL). Delete the section if it isn't on Steam. -->
-        <section class="stores-section">
-            <h2>Play Sip Fisher</h2>
-            <iframe class="steam-widget" src="https://store.steampowered.com/widget/3680510/" title="Sip Fisher on Steam" width="646" height="190" loading="lazy"></iframe>
-        </section>
-
         <!-- 5. Related articles: filled in automatically when the site is built.
              Every article whose settings block has the same "project:" as this page is listed,
              newest first. Nothing to edit here. The section stays hidden until there is one. -->
@@ -119,6 +111,14 @@ project: Sip Fisher
                 </a>
                 {% endfor %}
             </div>
+        </section>
+
+        <!-- Store: Steam's official widget (shows the price and an Add to Cart button).
+             For another game, change the number in the src to that game's Steam app ID
+             (the number after /app/ in its store URL). Delete the section if it isn't on Steam. -->
+        <section class="stores-section">
+            <h2>Play Sip Fisher</h2>
+            <iframe class="steam-widget" src="https://store.steampowered.com/widget/3680510/" title="Sip Fisher on Steam" width="646" height="190" loading="lazy"></iframe>
         </section>
 
         <!-- 6. Gallery: click a screenshot to enlarge it (handled by script.js).
