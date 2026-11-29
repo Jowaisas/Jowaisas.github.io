@@ -388,6 +388,12 @@ a:hover {
     margin-bottom: 1rem;
 }
 
+/* Pages without a trailer: the info box just fits its text */
+.no-trailer .project-about {
+    height: auto;
+    min-height: 0;
+}
+
 .project-about p:last-child {
     margin-bottom: 0;   /* no extra space at the bottom of the box */
 }
