@@ -1,15 +1,16 @@
-/* ===== Variables: change these to restyle the whole site ===== */
 :root {
-    --bg: #1c1a33;          /* page background */
-    --surface: #35315B;     /* cards, header (your original color) */
-    --text: #f2f0ff;
-    --text-muted: #b9b4d9;
-    --accent: #EADBBB;      /* buttons and links */
-    --radius: 0;            /* square corners everywhere; raise (e.g. 10px) to round them */
+    --bg: #EADBBB;
+    --surface: #F4EBD6;
+    --surface-hover: #FBF6EA;
+    --text: #1c1a33;
+    --text-muted: #5a5482;
+    --accent: #35315B;
+    --on-accent: #EADBBB;
+    --cream: #EADBBB;
+    --radius: 0;
     --max-width: 1100px;
 }
 
-/* ===== Reset: predictable sizing everywhere ===== */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -17,18 +18,18 @@
 }
 
 html {
-    scroll-behavior: smooth;   /* smooth scrolling for #links */
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: "Lexend", system-ui, sans-serif;   /* fallbacks if Lexend fails to load */
+    font-family: "Lexend", system-ui, sans-serif;
     background-color: var(--bg);
     color: var(--text);
     line-height: 1.6;
 }
 
 img {
-    max-width: 100%;   /* images never overflow their container */
+    max-width: 100%;
     display: block;
 }
 
@@ -41,14 +42,12 @@ a:hover {
     text-decoration: underline;
 }
 
-/* Centers content and keeps it from getting too wide */
 .container {
     max-width: var(--max-width);
     margin: 0 auto;
     padding: 0 1rem;
 }
 
-/* ===== Header / nav (flexbox) ===== */
 .site-header {
     position: sticky;
     top: 0;
@@ -64,7 +63,7 @@ a:hover {
 }
 
 .logo {
-    color: var(--accent);   /* cream */
+    color: var(--accent);
     font-weight: 700;
     font-size: 1.2rem;
 }
@@ -76,15 +75,13 @@ a:hover {
 }
 
 .nav-links a {
-    color: var(--accent);   /* cream */
+    color: var(--accent);
 }
 
-/* ===== Hero banner ===== */
 .hero {
     min-height: 30vh;
     display: flex;
     align-items: center;
-    /* Dark gradient over the image keeps text readable */
     background-image:
         linear-gradient(rgba(28, 26, 51, 0.2), rgba(28, 26, 51, 0.6)),
         url("assets/images/GamesHero.png");
@@ -94,7 +91,7 @@ a:hover {
 
     .hero h1 {
         text-align: center;
-        color: var(--accent);   /* cream */
+        color: var(--cream);
         -webkit-text-stroke: 10px black;
         paint-order: stroke fill;
         text-shadow: 4px 4px 6px rgba(0, 0, 0, 0.7);
@@ -105,7 +102,7 @@ a:hover {
 .tagline {
     text-align: center;
     font-size: 1.25rem;
-    color: var(--accent);   /* cream */
+    color: var(--cream);
     margin: 1rem 0 2rem;
     max-width: 40ch;
 }
@@ -113,7 +110,7 @@ a:hover {
 .button {
     display: inline-block;
     background-color: var(--accent);
-    color: #1c1a33;
+    color: var(--on-accent);
     font-weight: 600;
     padding: 0.75rem 1.5rem;
     border-radius: var(--radius);
@@ -125,7 +122,6 @@ a:hover {
     transform: translateY(-2px);
 }
 
-/* ===== Sections ===== */
 .section {
     padding-top: 4rem;
     padding-bottom: 4rem;
@@ -136,19 +132,17 @@ a:hover {
     margin-bottom: 1.5rem;
 }
 
-/* ===== Project grid (CSS grid) ===== */
 .project-grid {
     display: grid;
-    /* As many 260px+ columns as fit, then they wrap. Responsive with no media query. */
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 1.5rem;
 }
 
 .project-card {
-    position: relative;   /* the title link's click area stretches over this whole card */
+    position: relative;
     background-color: var(--surface);
     border-radius: var(--radius);
-    overflow: hidden;   /* clips the image to the rounded corners */
+    overflow: hidden;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -160,26 +154,21 @@ a:hover {
 .project-card img {
     width: 100%;
     height: auto;
-    /* Steam Main Capsule shape (1232 x 706). Every card's image area is this shape,
-       so a hover video at the same size can swap in later without the card jumping. */
     aspect-ratio: 1232 / 706;
-    object-fit: cover;   /* if an image isn't exactly this shape, crop it instead of stretching */
+    object-fit: cover;
     transition: filter 0.2s ease;
 }
 
-/* The clickable image at the top of each card */
 .project-image-link {
-    display: block;   /* makes the whole image area clickable, with no gap underneath */
-    position: relative;   /* the hover video is positioned over the image inside this box */
+    display: block;
+    position: relative;
     overflow: hidden;
 }
 
 .project-card:hover img {
-    filter: brightness(1.1);   /* slight brighten so it's clear the card is clickable */
+    filter: brightness(1.1);
 }
 
-/* The title is a link whose click area is stretched over the whole card,
-   so clicking the text (or anywhere else on the card) opens the project page. */
 .project-card-link {
     color: inherit;
 }
@@ -195,20 +184,19 @@ a:hover {
     z-index: 1;
 }
 
-/* Hover video preview (created by script.js), laid over the capsule image */
 .project-hover-video {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     border: 0;
-    pointer-events: none;   /* clicks pass through to the link underneath */
-    opacity: 0;             /* hidden until the video is ready... */
+    pointer-events: none;
+    opacity: 0;
     transition: opacity 0.3s ease;
 }
 
 .project-hover-video.is-playing {
-    opacity: 1;             /* ...then fades in over the image */
+    opacity: 1;
 }
 
 .project-info {
@@ -224,14 +212,12 @@ a:hover {
     margin-bottom: 0.75rem;
 }
 
-/* Genre line right under the title */
 .project-genre {
     font-size: 0.9rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
 }
 
-/* Awards and sales, one plain line of text each */
 .project-highlights {
     list-style: none;
     margin-bottom: 0.75rem;
@@ -241,16 +227,14 @@ a:hover {
     color: var(--text-muted);
 }
 
-/* Your roles on the project */
 .project-info .project-roles {
     color: var(--text);
     font-size: 0.95rem;
 }
 
-/* ===== About section (home page) ===== */
 .about-layout {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);   /* photo 40%, text 60% */
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     gap: 2rem;
     align-items: start;
 }
@@ -268,7 +252,6 @@ a:hover {
     margin-bottom: 1rem;
 }
 
-/* Phones: photo on top, text underneath */
 @media (max-width: 700px) {
     .about-layout {
         grid-template-columns: 1fr;
@@ -276,39 +259,34 @@ a:hover {
     }
 }
 
-/* ===== Individual project pages (projects/*.html) ===== */
 .project-page {
     padding-top: 2rem;
     padding-bottom: 4rem;
 }
 
-/* --- 1. Banner: library hero with the logo layered on top, full page width --- */
 .project-banner {
-    position: relative;   /* lets the logo be positioned inside this box */
+    position: relative;
     overflow: hidden;
 }
 
 .project-banner-bg {
     width: 100%;
-    height: auto;          /* banner keeps the hero image's own shape (about 3:1) */
-    max-height: 70vh;      /* on very wide screens, don't fill more than 70% of the window height... */
-    object-fit: cover;     /* ...crop the top and bottom instead of squashing the art */
+    height: auto;
+    max-height: 70vh;
+    object-fit: cover;
 }
 
 .project-banner-logo {
     position: absolute;
-    /* Centered in the banner: move the logo's corner to the middle,
-       then shift it back by half its own width and height */
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    width: 40%;   /* logo width relative to the banner */
-    max-width: 700px;   /* so it doesn't get huge on very wide screens */
+    width: 40%;
+    max-width: 700px;
     height: auto;
-    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));   /* keeps the logo readable on busy art */
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
 }
 
-/* --- Two-column layout: trailer + details on the left, info on the right --- */
 .project-layout {
     display: grid;
     grid-template-columns: 2fr 1fr;
@@ -319,15 +297,12 @@ a:hover {
     align-items: start;
 }
 
-/* The project-side wrapper doesn't affect layout; its two boxes are placed in the grid directly,
-   so My Experience lines up with the top of the Details box. */
 .project-side       { display: contents; }
 .project-trailer    { grid-area: trailer; }
 .project-about      { grid-area: about; }
 .project-details    { grid-area: details; }
 .project-experience { grid-area: experience; }
 
-/* My Experience box, beside the Details box */
 .project-experience {
     background-color: var(--surface);
     border-radius: var(--radius);
@@ -348,7 +323,6 @@ a:hover {
     margin-bottom: 0;
 }
 
-/* --- 2. Trailer: always 16:9, whatever the column width --- */
 .project-trailer iframe {
     display: block;
     width: 100%;
@@ -357,19 +331,15 @@ a:hover {
     border-radius: var(--radius);
 }
 
-/* --- 3. Info text block --- */
 .project-about {
     background-color: var(--surface);
     border-radius: var(--radius);
     padding: 1.5rem;
-    /* Exactly as tall as the trailer: height 0 stops the text from making the row taller,
-       and min-height 100% stretches the box to fill the row the trailer sets.
-       If the text is longer than that, the box scrolls. */
     align-self: stretch;
     height: 0;
     min-height: 100%;
     overflow-y: auto;
-    scrollbar-width: thin;   /* slim scrollbar that matches the site, only shown if needed */
+    scrollbar-width: thin;
     scrollbar-color: var(--text-muted) transparent;
 }
 
@@ -388,17 +358,15 @@ a:hover {
     margin-bottom: 1rem;
 }
 
-/* Pages without a trailer: the info box just fits its text */
 .no-trailer .project-about {
     height: auto;
     min-height: 0;
 }
 
 .project-about p:last-child {
-    margin-bottom: 0;   /* no extra space at the bottom of the box */
+    margin-bottom: 0;
 }
 
-/* --- 4. Details and roles lists: each in its own box, matching the info box --- */
 .project-details section {
     background-color: var(--surface);
     border-radius: var(--radius);
@@ -416,7 +384,7 @@ a:hover {
 }
 
 .project-details ul {
-    padding-left: 1.25rem;   /* room for the bullets */
+    padding-left: 1.25rem;
 }
 
 .project-details li {
@@ -429,7 +397,6 @@ a:hover {
     font-weight: 600;
 }
 
-/* Phones and narrow tablets: stack everything in one column */
 @media (max-width: 800px) {
     .project-layout {
         grid-template-columns: 1fr;
@@ -441,7 +408,6 @@ a:hover {
             "experience";
     }
 
-    /* Stacked on phones, the info box just fits its text */
     .project-about {
         height: auto;
         min-height: 0;
@@ -449,9 +415,8 @@ a:hover {
     }
 }
 
-/* --- 5. Gallery: screenshot grid --- */
 .gallery-section {
-    margin-top: 3rem;   /* same gap as above Related Articles */
+    margin-top: 3rem;
 }
 
 .gallery-section h2 {
@@ -461,14 +426,14 @@ a:hover {
 
 .gallery {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);   /* 3 x 3 for nine screenshots */
+    grid-template-columns: repeat(3, 1fr);
     gap: 1rem;
 }
 
 .gallery-item {
     display: block;
     border-radius: var(--radius);
-    overflow: hidden;   /* rounds the image corners */
+    overflow: hidden;
 }
 
 .gallery-item img {
@@ -476,7 +441,7 @@ a:hover {
     height: auto;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    cursor: zoom-in;   /* magnifying-glass cursor hints it can be enlarged */
+    cursor: zoom-in;
     transition: transform 0.2s ease, filter 0.2s ease;
 }
 
@@ -491,12 +456,10 @@ a:hover {
     }
 }
 
-/* --- 6. Related articles --- */
 .articles-section {
     margin-top: 3rem;
 }
 
-/* --- Store section: Steam widget --- */
 .stores-section {
     margin-top: 3rem;
 }
@@ -506,7 +469,6 @@ a:hover {
     margin-bottom: 1rem;
 }
 
-/* Steam's widget is built for 646px wide; this keeps it from overflowing on phones */
 .steam-widget {
     display: block;
     width: 100%;
@@ -515,7 +477,6 @@ a:hover {
     border: 0;
 }
 
-/* itch.io's widget is built for 552px wide; same idea as the Steam one */
 .itch-widget {
     display: block;
     width: 100%;
@@ -524,7 +485,6 @@ a:hover {
     border: 0;
 }
 
-/* Hide the whole section (heading included) until it has at least one article */
 .articles-section:not(:has(.article-card)) {
     display: none;
 }
@@ -536,13 +496,11 @@ a:hover {
 
 .articles {
     display: grid;
-    /* Cards are 280-340px wide and never widen to fill leftover space */
     grid-template-columns: repeat(auto-fill, minmax(280px, 340px));
-    align-items: start;   /* each card is only as tall as its own content */
+    align-items: start;
     gap: 1rem;
 }
 
-/* On phones, one card per row at full width */
 @media (max-width: 600px) {
     .articles {
         grid-template-columns: 1fr;
@@ -556,12 +514,10 @@ a:hover {
     background-color: var(--surface);
     border-radius: var(--radius);
     padding: 1.1rem 1.25rem;
-    overflow: hidden;   /* clips the image to the rounded corners */
+    overflow: hidden;
     transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
-/* The article's main image ("image:" in its settings block), shown across the top of the card.
-   The negative margins cancel the card's padding so it reaches the edges. */
 .article-card-image {
     display: block;
     width: calc(100% + 2.5rem);
@@ -575,7 +531,7 @@ a:hover {
 .article-card:hover {
     text-decoration: none;
     transform: translateY(-2px);
-    background-color: #403b6b;   /* slightly lighter than --surface */
+    background-color: var(--surface-hover);
 }
 
 .article-label {
@@ -598,12 +554,10 @@ a:hover {
 .article-date {
     color: var(--text-muted);
     font-size: 0.8rem;
-    margin-top: auto;   /* pins the date to the bottom of the card */
+    margin-top: auto;
     padding-top: 0.25rem;
 }
 
-
-/* ===== Articles list page (articles/index.html) ===== */
 .articles-page h1 {
     font-size: 2.5rem;
     margin-bottom: 1.5rem;
@@ -613,16 +567,13 @@ a:hover {
     color: var(--text-muted);
 }
 
-/* Highlights the nav link for the page you're on */
 .nav-links a[aria-current="page"] {
     text-decoration: underline;
     text-underline-offset: 0.3em;
 }
 
-
-/* ===== Article pages (articles/*.html) ===== */
 .article-page {
-    max-width: 760px;   /* narrow column: long text is easier to read */
+    max-width: 760px;
     padding-top: 2.5rem;
     padding-bottom: 4rem;
 }
@@ -728,9 +679,7 @@ a:hover {
     }
 }
 
-/* --- Enlarged image viewer (created by script.js) --- */
 .lightbox {
-    /* Fill the whole window with a dark background */
     width: 100vw;
     height: 100vh;
     max-width: none;
@@ -743,13 +692,13 @@ a:hover {
 }
 
 .lightbox[open] {
-    display: flex;   /* only when open; a closed <dialog> must stay hidden */
+    display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .lightbox::backdrop {
-    background: transparent;   /* the dialog itself is the dark background */
+    background: transparent;
 }
 
 .lightbox-image {
@@ -791,7 +740,6 @@ a:hover {
     font-size: 0.9rem;
 }
 
-/* ===== Contact ===== */
 .contact-links {
     display: flex;
     flex-wrap: wrap;
@@ -799,7 +747,6 @@ a:hover {
     list-style: none;
 }
 
-/* ===== Footer ===== */
 .site-footer {
     text-align: center;
     padding: 2rem 1rem;
@@ -807,14 +754,11 @@ a:hover {
     font-size: 0.9rem;
 }
 
-/* ===== Phones ===== */
 @media (max-width: 600px) {
     .hero h1 {
         font-size: 2.25rem;
     }
 
-    /* Four nav links plus the name is tight on a phone: shrink them a bit,
-       and let the links drop to a second line if they still don't fit */
     .nav {
         height: auto;
         min-height: 60px;

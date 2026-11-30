@@ -4,7 +4,6 @@ title: Change in Presentation of Results & Differences in Player Behavior
 project: Gambling Research
 project_url: /projects/gambling-research.html
 permalink: /articles/presentation-gambling-research.html
-# lead: One or two sentences summarizing the article, shown under the title.
 image: /assets/images/GamblingResearchPage.jpg
 ---
 

@@ -4,7 +4,6 @@ title: We Should Change How Our Game Reveals the Winner a Mock Proposal
 project: Gambling Research
 project_url: /projects/gambling-research.html
 permalink: /articles/sipfisher-problem-retro.html
-# lead: One or two sentences summarizing the article, shown under the title.
 image: /assets/images/GamblingResearchPage.jpg
 ---
 

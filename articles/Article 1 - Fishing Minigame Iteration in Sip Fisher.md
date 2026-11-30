@@ -4,7 +4,6 @@ title: Fishing Minigame Iteration in Sip Fisher
 project: Sip Fisher
 project_url: /projects/sip-fisher.html
 permalink: /articles/fishing-minigame-iteration.html
-# lead: One or two sentences summarizing the article, shown under the title.
 image: /assets/images/SipFisherScreenshot1.webp
 ---
 
@@ -17,7 +16,6 @@ The mechanics of Sipping up water and fish went through a lot of iterations. How
 - A strong focus on simple to understand we want this mechanic to be very accessible. 
 - A simplistic control scheme.
 
-
 ## The Final Sipping Decision (Less is more)
 
 A pretty major flaw with a lot of these systems in the early stages was how they were separating the ideas of sipping water and catching fish so strongly. 
@@ -25,7 +23,6 @@ A pretty major flaw with a lot of these systems in the early stages was how they
 The solution we ended up choosing ended up being to simplify sipping of water. You drain water while you hold down left click. When you run out of breath you stop draining the water making it so that you have to release left click to regain your breath.
 
 This allowed us to focus our complexity on sipping up the actual fish. While still allowing upgrades like Sipping Power and Breath Duration effect draining the lake.
-
 
 ## Combat Inspiration
 
@@ -51,8 +48,6 @@ Swim Out Speed determined how fast the fish moved down the straw. 
 Sip Speed Percent determined how much the player's sipping effected the fish.
 
 With these two values I was able to create fish that felt weightier to sip up but didn't move that fast and fish that were fast but got sipped up by the player also quickly. However just these two values had a lot of limits. If the player staggered a fish that had a high Sip Speed Percent they could just sip up the fish in a single breath. And if the Swim Out Speed was too fast the fish was too difficult to react to and the randomness of your sipping region could make the fish impossible inconsistently. 
-
-  
 
 At the same time of trying to create this variation between fish I was having some issues because fish were often way too predictable and felt more robotic than alive. 
 

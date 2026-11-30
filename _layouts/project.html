@@ -1,18 +1,10 @@
 <!DOCTYPE html>
-<!--
-    JEKYLL LAYOUT FOR PROJECT PAGES
-    Every Markdown file in projects/ with "layout: project" is built into a page using this file.
-    The page.something tags below are filled in from the settings block at the top of that
-    Markdown file, and the content tag is the text written below the settings block
-    (the My Experience box). Change the design here once and every project page updates.
--->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ page.title }} | Cole Jowaisas</title>
     {% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}
-    <!-- Lexend font from Google Fonts (weights 300-800) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..800&display=swap" rel="stylesheet">
@@ -32,7 +24,6 @@
         </nav>
     </header>
 
-    <!-- 1. Banner: library hero with the logo layered on top, full page width -->
     {% if page.banner %}
     <div class="project-banner">
         <img class="project-banner-bg" src="{{ page.banner | relative_url }}" alt="">
@@ -44,7 +35,6 @@
 
         <div class="project-layout{% unless page.trailer %} no-trailer{% endunless %}">
 
-            <!-- 2. Left: YouTube trailer -->
             {% if page.trailer %}
             <div class="project-trailer">
                 <iframe src="https://www.youtube-nocookie.com/embed/{{ page.trailer }}"
@@ -55,7 +45,6 @@
             </div>
             {% endif %}
 
-            <!-- 3. Right column: information about the project, then My Experience -->
             <div class="project-side">
 
             <aside class="project-about">
@@ -76,7 +65,6 @@
 
             </div>
 
-            <!-- 4. Left, under the trailer: details, then roles -->
             <div class="project-details">
                 <section>
                     <h2>Details</h2>
@@ -99,8 +87,6 @@
 
         </div>
 
-        <!-- 5. Related articles: every article whose "project:" matches this page's title.
-             The section stays hidden until there is at least one. -->
         {% assign project_name = page.project | default: page.title %}
         <section class="articles-section">
             <h2>Related Articles</h2>
@@ -117,7 +103,6 @@
             </div>
         </section>
 
-        <!-- Store widget: Steam (steam_app) and/or itch.io (itch_embed) -->
         {% if page.steam_app or page.itch_embed %}
         <section class="stores-section">
             <h2>Play {{ page.title }}</h2>
@@ -130,7 +115,6 @@
         </section>
         {% endif %}
 
-        <!-- 6. Gallery: click a screenshot to enlarge it (handled by script.js) -->
         {% if page.gallery and page.gallery.size > 0 %}
         <section class="gallery-section">
             <h2>Gallery</h2>

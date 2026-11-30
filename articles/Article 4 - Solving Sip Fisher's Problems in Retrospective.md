@@ -4,7 +4,6 @@ title: Solving Sip Fisher's Problems in Retrospective
 project: Sip Fisher
 project_url: /projects/sip-fisher.html
 permalink: /articles/sipfisher-problem-retro.html
-# lead: One or two sentences summarizing the article, shown under the title.
 image: /assets/images/SipFisherScreenshot8.webp
 ---
 

@@ -1,18 +1,10 @@
 <!DOCTYPE html>
-<!--
-    JEKYLL LAYOUT FOR ARTICLES
-    Any Markdown file with "layout: article" at the top is turned into a page using
-    this file. The page.something tags below are filled in from the settings block at the
-    top of the Markdown file, and the content tag is the article text converted to HTML.
-    Change the design here once and every article updates.
--->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ page.title }} | Cole Jowaisas</title>
     {% if page.lead %}<meta name="description" content="{{ page.lead | escape }}">{% endif %}
-    <!-- Lexend font from Google Fonts (weights 300-800) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..800&display=swap" rel="stylesheet">
