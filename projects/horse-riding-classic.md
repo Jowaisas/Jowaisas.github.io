@@ -43,3 +43,4 @@ gallery:
   - /assets/images/HRCScreenshot10.jpg
 ---
 
+Horse Riding Classic for all of it's jankyness and rough edges really means something to me personally. Out of all of the projects that I have worked on this game has brought me by far the most joy as a creative with its finished product. I hope that in the future I can continue to make games like this that have created so much joy for me and others.  

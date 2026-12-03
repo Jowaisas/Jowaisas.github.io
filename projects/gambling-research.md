@@ -6,8 +6,7 @@ genre:
 description: "Gambling Research by Cole Jowaisas."
 
 banner: /assets/images/GamblingResearchPage.jpg
-logo: /assets/images/GamblingResearchPage.jpg
-
+logo: 
 trailer:
 
 highlights: []
@@ -21,7 +20,9 @@ details:
   Team: Solo
 
 roles:
-  -
+  - Study Constructor
+  - UX Designer
+  - Programmer
 
 itch_embed: 4330423
 itch_url: https://jourvicious.itch.io/gambling-design-research
